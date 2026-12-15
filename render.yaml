@@ -1,0 +1,15 @@
+# Render blueprint. SQLite needs a persistent disk, which Render offers on paid instances only;
+# on the free plan the disk is ephemeral and data resets on every deploy or spin-down.
+services:
+  - type: web
+    name: paperflow
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: paperflow-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
